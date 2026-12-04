@@ -11,10 +11,12 @@ import {
   Text,
   Button,
   Spinner,
+  Image,
 } from "@chakra-ui/react";
 import { IoSearch } from "react-icons/io5";
 import { CiFilter } from "react-icons/ci";
 import { useState, useEffect, useMemo } from "react";
+import { locImages } from "../routes/api";
 // import { useSearchParams } from "react-router-dom";
 
 const baseUrl = "https://anteaterapi.com/v2/rest/studyRooms";
@@ -104,6 +106,10 @@ export default function SearchPage() {
               {room.location}, {room.name}
             </CardHeader>
             <CardBody>
+              <Image
+                src={room.imageUrl ?? locImages[room.location]}
+                alt={`${room.location} image`}
+              ></Image>
               <Text>Max capacity: {room.capacity ?? `N/A`} </Text>
             </CardBody>
           </Card>

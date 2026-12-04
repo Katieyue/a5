@@ -27,6 +27,7 @@ Note: the README template uses the word "app" to mean the "website" OR "mobile a
    https://v2.chakra-ui.com/docs/components
    https://www.geeksforgeeks.org/reactjs/handling-error-using-react-usestate-and-useeffect-hooks/
    https://www.geeksforgeeks.org/reactjs/implementation-of-react-memo-and-usememo-in-react/
+   https://dev.to/mariokandut/react-hooks-loading-indicator-and-error-handling-1a50
 
 5. What classmates or other individuals did you consult as part of this assignment? What did you discuss?
    N/A
