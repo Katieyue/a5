@@ -19,6 +19,7 @@ import {
   FormLabel,
   FormErrorMessage,
   FormHelperText,
+  Heading,
 } from "@chakra-ui/react";
 import { baseUrl } from "../routes/api";
 import { useState } from "react";
@@ -34,7 +35,9 @@ function FilterModal({ isOpen, onClose, currFilters, onFilter }) {
         <ModalOverlay />
 
         <ModalContent>
-          <ModalHeader>Filter rooms</ModalHeader>
+          <ModalHeader>
+            <Heading>Filter rooms</Heading>
+          </ModalHeader>
           <ModalCloseButton />
 
           <ModalBody>
@@ -102,6 +105,8 @@ function FilterModal({ isOpen, onClose, currFilters, onFilter }) {
                 onFilter(modalFilter);
                 onClose();
               }}
+              colorScheme="blue"
+              size="md"
             >
               Filter
             </Button>

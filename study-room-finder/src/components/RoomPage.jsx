@@ -1,7 +1,16 @@
-import { Text, Spinner, VStack, HStack, Container } from "@chakra-ui/react";
+import {
+  Text,
+  Spinner,
+  VStack,
+  HStack,
+  Container,
+  Center,
+  Image,
+  SimpleGrid,
+} from "@chakra-ui/react";
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { baseUrl } from "../routes/api";
+import { baseUrl, locImages } from "../routes/api";
 import { Link } from "react-router-dom";
 import { IoIosArrowBack } from "react-icons/io";
 
@@ -25,49 +34,58 @@ export default function RoomPage() {
   }, [id]);
   if (loading) {
     return (
-      <Spinner
-        thickness="4px"
-        speed="0.65s"
-        emptyColor="gray.200"
-        color="blue.500"
-        size="xl"
-      />
+      <Center>
+        <Spinner
+          thickness="4px"
+          speed="0.65s"
+          emptyColor="gray.200"
+          color="blue.500"
+          size="xl"
+        />
+      </Center>
     );
   }
   if (error) return <Text>{error}</Text>;
 
   return (
     <Container>
-      <Link to="/">
-        <HStack>
-          <IoIosArrowBack />
-          <Text>Back</Text>
-        </HStack>
-      </Link>
-      <h1>{room.location}</h1>
-      <img src={room.imageUrl} />
-
       <VStack align="start" spacing="5px">
+        <Link to="/">
+          <HStack>
+            <IoIosArrowBack />
+            <Text>Back</Text>
+          </HStack>
+        </Link>
+        <h1>{room.location || ""}</h1>
+        <Image
+          src={room.imageUrl ?? locImages[room.location]}
+          alt={`${room.location} image`}
+          height="300px"
+          width="100%"
+          objectFit="cover"
+        />
         <Text>
           <strong>Room: </strong>
-          {room.name}
+          {room.name || "N/A"}
         </Text>
         {room.capacity && (
           <Text>
             <strong>Capacity: </strong>
-            {room.capacity}
+            {(room.capacity != null && room.capacity) ?? `N/A`}
           </Text>
         )}
 
         <Text>
           <strong>Tech enhanced: </strong>
-          {room.techEnhanced}
+          {room.techEnhanced ? "Yes" : "No"}
         </Text>
 
         {room.url && (
           <Text>
             <strong>Link to site: </strong>
-            <a href={room.url} />
+            <a href={room.url} target="_blank" rel="noreferrer">
+              {room.url}
+            </a>
           </Text>
         )}
         {room.description && (

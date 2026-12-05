@@ -4,6 +4,7 @@ import {
   InputGroup,
   HStack,
   VStack,
+  SimpleGrid,
   Card,
   CardHeader,
   CardBody,
@@ -15,6 +16,7 @@ import {
   LinkBox,
   LinkOverlay,
   useDisclosure,
+  Center,
 } from "@chakra-ui/react";
 import { IoSearch } from "react-icons/io5";
 import { CiFilter } from "react-icons/ci";
@@ -66,84 +68,90 @@ export default function SearchPage() {
     setSearchString(event.target.value);
   };
 
-  //   const handleFiltering = (filters) => {
-  //     setFilters(filters);
-  //   };
-
   const { isOpen, onOpen, onClose } = useDisclosure();
 
   return (
-    <VStack
-      align="stretch"
-      width="80%"
-      justify="center"
-      align="center"
-      padding="25px"
-    >
-      <Text>Find a study room</Text>
+    <Center>
+      <SimpleGrid columns={1} spacingY="10px" padding="25px">
+        <Text>
+          <strong>Find a study room!</strong>
+        </Text>
 
-      <HStack className="searchBar">
-        <InputGroup width="auto">
-          <Input
-            placeholder="Search..."
-            value={searchString}
-            onChange={handleInputChange}
-            size="md"
-            htmlSize={20}
-            width="auto"
+        <HStack className="searchBar">
+          <InputGroup width="auto">
+            <Input
+              placeholder="Search..."
+              value={searchString}
+              onChange={handleInputChange}
+              size="md"
+              htmlSize={20}
+              width="auto"
+            />
+            <InputRightElement width="1.5rem">
+              <IoSearch />
+            </InputRightElement>
+          </InputGroup>
+          <Button
+            onClick={onOpen}
+            aria-label="filter button"
+            colorScheme="blue"
+          >
+            <CiFilter />
+          </Button>
+          <FilterModal
+            isOpen={isOpen}
+            onClose={onClose}
+            currFilters={filters}
+            onFilter={setFilters}
           />
-          <InputRightElement>
-            <IoSearch />
-          </InputRightElement>
-        </InputGroup>
-        <Button leftIcon={<CiFilter />} onClick={onOpen} />
-        <FilterModal
-          isOpen={isOpen}
-          onClose={onClose}
-          currFilters={filters}
-          onFilter={setFilters}
-        />
-      </HStack>
+        </HStack>
+        <Center>
+          {loading && (
+            <Spinner
+              thickness="4px"
+              speed="0.65s"
+              emptyColor="gray.200"
+              color="blue.500"
+              size="xl"
+            />
+          )}
+        </Center>
 
-      {loading && (
-        <Spinner
-          thickness="4px"
-          speed="0.65s"
-          emptyColor="gray.200"
-          color="blue.500"
-          size="xl"
-        />
-      )}
-      {error && <Text>{error}</Text>}
-      {!loading && !error && finalDisplayedRooms == 0 && (
+        {error && <Text>{error}</Text>}
+        {!loading && !error && finalDisplayedRooms.length == 0 && (
+          <>
+            <Text>No rooms matching the specifications. </Text>
+            <Image
+              src="/public/petr.png"
+              alt="petr drawing"
+              height="300px"
+              width="100%"
+            />
+          </>
+        )}
+
         <>
-          <Text>No rooms matching the specifications. </Text>
-          <img
-            src="/public/petr.png"
-            alt="petr drawing"
-            style={{ height: "300px", width: "300px" }}
-          />
+          {finalDisplayedRooms.map((room) => (
+            <Link key={room.id} to={`/rooms/${room.id}`}>
+              <Card key={room.id} maxW="md" _hover={{ bg: "#c6e7ff" }}>
+                <CardHeader>
+                  {room.location}, {room.name}
+                </CardHeader>
+                <CardBody>
+                  <Image
+                    src={room.imageUrl ?? locImages[room.location]}
+                    alt={`${room.location} image`}
+                    height="300px"
+                    width="100%"
+                    objectFit="cover"
+                  ></Image>
+                  <Text>Max capacity: {room.capacity ?? `N/A`} </Text>
+                </CardBody>
+              </Card>
+            </Link>
+          ))}
         </>
-      )}
-
-      <>
-        {finalDisplayedRooms.map((room) => (
-          <Link key={room.id} to={`/rooms/${room.id}`}>
-            <Card key={room.id}>
-              <CardHeader>
-                {room.location}, {room.name}
-              </CardHeader>
-              <CardBody>
-                <img
-                  src={room.imageUrl ?? locImages[room.location]}
-                  alt={`${room.location} image`}
-                ></img>
-                <Text>Max capacity: {room.capacity ?? `N/A`} </Text>
-              </CardBody>
-            </Card>
-          </Link>
-        ))}
-      </>
-    </VStack>
+      </SimpleGrid>
+    </Center>
   );
 }
