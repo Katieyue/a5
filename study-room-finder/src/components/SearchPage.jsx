@@ -20,23 +20,8 @@ import { CiFilter } from "react-icons/ci";
 import { useState, useEffect, useMemo } from "react";
 import { locImages } from "../routes/api";
 import { Link } from "react-router-dom";
-// import { useSearchParams } from "react-router-dom";
-
-const baseUrl = "https://anteaterapi.com/v2/rest/studyRooms";
-
-function buildQuery(filters) {
-  const params = new URLSearchParams();
-  if (filters.location) {
-    params.set("location", filters.location);
-  }
-  if (filters.capacityMin) {
-    params.set("capacityMin", filters.capacityMin);
-  }
-  if (filters.isTechEnhanced) {
-    params.set("isTechEnhanced", true);
-  }
-  return params.toString();
-}
+import { baseUrl } from "../routes/api";
+import buildQuery from "../routes/api";
 
 export default function SearchPage() {
   const [searchString, setSearchString] = useState("");
@@ -80,23 +65,16 @@ export default function SearchPage() {
   };
 
   return (
-    <VStack align="stretch">
+    <VStack
+      align="stretch"
+      width="80%"
+      justify="center"
+      align="center"
+      padding="25px"
+    >
       <Text>Find a study room</Text>
 
       <HStack className="searchBar">
-        {loading && (
-          <Spinner
-            thickness="4px"
-            speed="0.65s"
-            emptyColor="gray.200"
-            color="blue.500"
-            size="xl"
-          />
-        )}
-        {error && <Text>{error}</Text>}
-        {!loading && !error && finalDisplayedRooms == 0 && (
-          <Text>No rooms matching the specifications. </Text>
-        )}
         <InputGroup width="auto">
           <Input
             placeholder="Search..."
@@ -112,6 +90,28 @@ export default function SearchPage() {
         </InputGroup>
         <Button leftIcon={<CiFilter />}>Filter</Button>
       </HStack>
+
+      {loading && (
+        <Spinner
+          thickness="4px"
+          speed="0.65s"
+          emptyColor="gray.200"
+          color="blue.500"
+          size="xl"
+        />
+      )}
+      {error && <Text>{error}</Text>}
+      {!loading && !error && finalDisplayedRooms == 0 && (
+        <>
+          <Text>No rooms matching the specifications. </Text>
+          <img
+            src="petr_books.jpeg"
+            alt="petr drawing"
+            style={{ height: "300px", width: "300px" }}
+          />
+        </>
+      )}
+
       <>
         {finalDisplayedRooms.map((room) => (
           <Link key={room.id} to={`/rooms/${room.id}`}>
@@ -120,10 +120,10 @@ export default function SearchPage() {
                 {room.location}, {room.name}
               </CardHeader>
               <CardBody>
-                <Image
+                <img
                   src={room.imageUrl ?? locImages[room.location]}
                   alt={`${room.location} image`}
-                ></Image>
+                ></img>
                 <Text>Max capacity: {room.capacity ?? `N/A`} </Text>
               </CardBody>
             </Card>

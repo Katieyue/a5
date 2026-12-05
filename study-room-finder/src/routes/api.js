@@ -1,6 +1,6 @@
-var base_url = "https://anteaterapi.com/v2/rest/studyRooms";
+export const baseUrl = "https://anteaterapi.com/v2/rest/studyRooms";
 
-function buildQuery(filters) {
+export default function buildQuery(filters) {
   const params = new URLSearchParams();
   if (filters.location) {
     params.set("location", filters.location);
