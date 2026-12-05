@@ -12,11 +12,14 @@ import {
   Button,
   Spinner,
   Image,
+  LinkBox,
+  LinkOverlay,
 } from "@chakra-ui/react";
 import { IoSearch } from "react-icons/io5";
 import { CiFilter } from "react-icons/ci";
 import { useState, useEffect, useMemo } from "react";
 import { locImages } from "../routes/api";
+import { Link } from "react-router-dom";
 // import { useSearchParams } from "react-router-dom";
 
 const baseUrl = "https://anteaterapi.com/v2/rest/studyRooms";
@@ -78,8 +81,18 @@ export default function SearchPage() {
 
   return (
     <VStack align="stretch">
+      <Text>Find a study room</Text>
+
       <HStack className="searchBar">
-        {loading && <Spinner color="blue.500" />}
+        {loading && (
+          <Spinner
+            thickness="4px"
+            speed="0.65s"
+            emptyColor="gray.200"
+            color="blue.500"
+            size="xl"
+          />
+        )}
         {error && <Text>{error}</Text>}
         {!loading && !error && finalDisplayedRooms == 0 && (
           <Text>No rooms matching the specifications. </Text>
@@ -101,18 +114,20 @@ export default function SearchPage() {
       </HStack>
       <>
         {finalDisplayedRooms.map((room) => (
-          <Card key={room.id}>
-            <CardHeader>
-              {room.location}, {room.name}
-            </CardHeader>
-            <CardBody>
-              <Image
-                src={room.imageUrl ?? locImages[room.location]}
-                alt={`${room.location} image`}
-              ></Image>
-              <Text>Max capacity: {room.capacity ?? `N/A`} </Text>
-            </CardBody>
-          </Card>
+          <Link key={room.id} to={`/rooms/${room.id}`}>
+            <Card key={room.id}>
+              <CardHeader>
+                {room.location}, {room.name}
+              </CardHeader>
+              <CardBody>
+                <Image
+                  src={room.imageUrl ?? locImages[room.location]}
+                  alt={`${room.location} image`}
+                ></Image>
+                <Text>Max capacity: {room.capacity ?? `N/A`} </Text>
+              </CardBody>
+            </Card>
+          </Link>
         ))}
       </>
     </VStack>
