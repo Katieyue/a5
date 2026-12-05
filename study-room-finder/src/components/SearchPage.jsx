@@ -5,10 +5,6 @@ import {
   HStack,
   VStack,
   SimpleGrid,
-  Card,
-  CardHeader,
-  CardBody,
-  CardFooter,
   Text,
   Button,
   Spinner,
@@ -21,11 +17,11 @@ import {
 import { IoSearch } from "react-icons/io5";
 import { CiFilter } from "react-icons/ci";
 import { useState, useEffect, useMemo } from "react";
-import { locImages } from "../routes/api";
 import { Link } from "react-router-dom";
 import { baseUrl } from "../routes/api";
 import buildQuery from "../routes/api";
 import FilterModal from "./FilterModal";
+import RoomCard from "./RoomCard";
 
 export default function SearchPage() {
   const [searchString, setSearchString] = useState("");
@@ -133,21 +129,7 @@ export default function SearchPage() {
         <>
           {finalDisplayedRooms.map((room) => (
             <Link key={room.id} to={`/rooms/${room.id}`}>
-              <Card key={room.id} maxW="md" _hover={{ bg: "#c6e7ff" }}>
-                <CardHeader>
-                  {room.location}, {room.name}
-                </CardHeader>
-                <CardBody>
-                  <Image
-                    src={room.imageUrl ?? locImages[room.location]}
-                    alt={`${room.location} image`}
-                    height="300px"
-                    width="100%"
-                    objectFit="cover"
-                  ></Image>
-                  <Text>Max capacity: {room.capacity ?? `N/A`} </Text>
-                </CardBody>
-              </Card>
+              <RoomCard room={room} />
             </Link>
           ))}
         </>

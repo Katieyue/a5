@@ -27,13 +27,7 @@ const theme = extendTheme({
     FormLabel: { baseStyle: { fontSize: "30px" } },
     Select: { baseStyle: { field: { fontSize: "20px" } } },
     NumberInput: { baseStyle: { field: { fontSize: "20px" } } },
-    // Link: { baseStyle: { color: "teal", hover: { color: "blue" } } },
   },
-  // selected: {
-  //   bg: 'teal.500',
-  //   color: 'teal.700',
-  //   borderColor: 'orange.500',
-  // }
 });
 
 createRoot(document.getElementById("root")).render(
