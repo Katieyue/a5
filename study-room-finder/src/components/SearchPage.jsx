@@ -14,6 +14,7 @@ import {
   Image,
   LinkBox,
   LinkOverlay,
+  useDisclosure,
 } from "@chakra-ui/react";
 import { IoSearch } from "react-icons/io5";
 import { CiFilter } from "react-icons/ci";
@@ -22,6 +23,7 @@ import { locImages } from "../routes/api";
 import { Link } from "react-router-dom";
 import { baseUrl } from "../routes/api";
 import buildQuery from "../routes/api";
+import FilterModal from "./FilterModal";
 
 export default function SearchPage() {
   const [searchString, setSearchString] = useState("");
@@ -60,9 +62,15 @@ export default function SearchPage() {
     });
   }, [rooms, searchString]);
 
-  const handleInputChange = (e) => {
-    setSearchString(e.target.value);
+  const handleInputChange = (event) => {
+    setSearchString(event.target.value);
   };
+
+  //   const handleFiltering = (filters) => {
+  //     setFilters(filters);
+  //   };
+
+  const { isOpen, onOpen, onClose } = useDisclosure();
 
   return (
     <VStack
@@ -88,7 +96,13 @@ export default function SearchPage() {
             <IoSearch />
           </InputRightElement>
         </InputGroup>
-        <Button leftIcon={<CiFilter />}>Filter</Button>
+        <Button leftIcon={<CiFilter />} onClick={onOpen} />
+        <FilterModal
+          isOpen={isOpen}
+          onClose={onClose}
+          currFilters={filters}
+          onFilter={setFilters}
+        />
       </HStack>
 
       {loading && (
@@ -105,7 +119,7 @@ export default function SearchPage() {
         <>
           <Text>No rooms matching the specifications. </Text>
           <img
-            src="petr_books.jpeg"
+            src="/public/petr.png"
             alt="petr drawing"
             style={{ height: "300px", width: "300px" }}
           />

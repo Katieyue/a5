@@ -14,6 +14,16 @@ export default function buildQuery(filters) {
   return params.toString();
 }
 
+export const allLocations = [
+  "Plaza Verde",
+  "Multimedia Resources Center",
+  "Science Library",
+  "Grunigen Medical Library",
+  "Gateway Study Center",
+  "Langson Library",
+  "Anteater Learning Pavilion",
+];
+
 export const locImages = [
   {
     "Plaza Verde":
@@ -45,9 +55,3 @@ export const locImages = [
       "https://lmnarchitects.com/wp-content/uploads/2021/12/Anteater-Learning-Pavilion-University-of-California-Irvine_60-2000x1334.jpg",
   },
 ];
-
-// export async function getRooms(filters) {
-//   const res = fetch(`${base_url}?${buildQuery(filters)}/`).then((res) =>
-//     res.json(),
-//   );
-// }
