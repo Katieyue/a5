@@ -14,24 +14,26 @@ Note: the README template uses the word "app" to mean the "website" OR "mobile a
    React, Vite, Chakra v2
 
 2. How can we run your app? Let us know any packages that need to be installed, what folder to start in, and either what file to open or what command(s) to run.
-   Run npm install from study-room-finder folder and npm run dev and open up the provided link at http://localhost:5173/.
+
+Run npm install from study-room-finder folder and npm run dev and open up the provided link at http://localhost:5173/.
 
 3. How long, in hours, did it take you to complete this assignment?
    ~20 hours
 
 4. What online resources did you consult when completing this assignment? List specific URLs, and cite example queries given to any AI tools.
-   https://medium.com/@ehuerikenbaba/react-fundamentals-building-your-first-app-with-vite-1925d7a4204c
-   https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/set
-   https://dev.to/linhfishdev/javascript-read-and-build-query-strings-safely-with-urlsearchparams-in-5-minutes-2oam
-   https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
-   https://www.youtube.com/watch?v=fkNDJY4VPdg&t=472s
-   https://v2.chakra-ui.com/docs/components
-   https://www.geeksforgeeks.org/reactjs/handling-error-using-react-usestate-and-useeffect-hooks/
-   https://www.geeksforgeeks.org/reactjs/implementation-of-react-memo-and-usememo-in-react/
-   https://dev.to/mariokandut/react-hooks-loading-indicator-and-error-handling-1a50
-   https://docs.scrimba.com/react/route-params
-   https://react.dev/learn/responding-to-events
-   https://react.dev/learn/updating-objects-in-state
+
+https://medium.com/@ehuerikenbaba/react-fundamentals-building-your-first-app-with-vite-1925d7a4204c
+https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/set
+https://dev.to/linhfishdev/javascript-read-and-build-query-strings-safely-with-urlsearchparams-in-5-minutes-2oam
+https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+https://www.youtube.com/watch?v=fkNDJY4VPdg&t=472s
+https://v2.chakra-ui.com/docs/components
+https://www.geeksforgeeks.org/reactjs/handling-error-using-react-usestate-and-useeffect-hooks/
+https://www.geeksforgeeks.org/reactjs/implementation-of-react-memo-and-usememo-in-react/
+https://dev.to/mariokandut/react-hooks-loading-indicator-and-error-handling-1a50
+https://docs.scrimba.com/react/route-params
+https://react.dev/learn/responding-to-events
+https://react.dev/learn/updating-objects-in-state
 
 5. What classmates or other individuals did you consult as part of this assignment? What did you discuss?
    N/A
