@@ -31,7 +31,7 @@ function FilterModal({ isOpen, onClose, currFilters, onFilter }) {
 
   return (
     <>
-      <Modal isOpen={isOpen} onClose={onClose}>
+      <Modal isOpen={isOpen} onClose={onClose} size="md">
         <ModalOverlay />
 
         <ModalContent>
@@ -50,6 +50,7 @@ function FilterModal({ isOpen, onClose, currFilters, onFilter }) {
                   onChange={(e) =>
                     setModalFilter({ ...modalFilter, location: e.target.value })
                   }
+                  aria-label="select location"
                 >
                   {allLocations.map((loc, i) => (
                     <option key={i} value={loc}>
@@ -70,6 +71,7 @@ function FilterModal({ isOpen, onClose, currFilters, onFilter }) {
                       capacityMin: num,
                     })
                   }
+                  aria-label="select minimum capacity"
                 >
                   <NumberInputField />
                   <NumberInputStepper>
@@ -92,6 +94,7 @@ function FilterModal({ isOpen, onClose, currFilters, onFilter }) {
                         isTechEnhanced: e.target.checked,
                       })
                     }
+                    aria-label="check tech enhanced"
                   />
                 </label>
               </FormControl>

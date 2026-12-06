@@ -7,10 +7,12 @@ import { ChakraProvider, extendTheme } from "@chakra-ui/react";
 
 const theme = extendTheme({
   fonts: {
-    heading: "Dongle",
-    body: "Dongle",
+    heading: `"Dongle",
+    Arial`,
+    body: `"Dongle",
+    Arial`,
   },
-  fontSize: {
+  fontSizes: {
     body: "25px",
   },
   styles: {

@@ -13,6 +13,7 @@ import {
   LinkOverlay,
   useDisclosure,
   Center,
+  Box,
 } from "@chakra-ui/react";
 import { IoSearch } from "react-icons/io5";
 import { CiFilter } from "react-icons/ci";
@@ -67,7 +68,7 @@ export default function SearchPage() {
   const { isOpen, onOpen, onClose } = useDisclosure();
 
   return (
-    <Center>
+    <Box maxW="lg" p={5} display="flex" alignItems="center" mx="auto">
       <SimpleGrid columns={1} spacingY="10px" padding="25px">
         <Text>
           <strong>Find a study room!</strong>
@@ -80,8 +81,8 @@ export default function SearchPage() {
               value={searchString}
               onChange={handleInputChange}
               size="md"
-              htmlSize={20}
-              width="auto"
+              size="md"
+              aria-label="search input"
             />
             <InputRightElement width="1.5rem">
               <IoSearch />
@@ -118,7 +119,7 @@ export default function SearchPage() {
           <>
             <Text>No rooms matching the specifications. </Text>
             <Image
-              src="/public/petr.png"
+              src="/petr.PNG"
               alt="petr drawing"
               height="300px"
               width="100%"
@@ -134,6 +135,6 @@ export default function SearchPage() {
           ))}
         </>
       </SimpleGrid>
-    </Center>
+    </Box>
   );
 }
